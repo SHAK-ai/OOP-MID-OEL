@@ -1,0 +1,49 @@
+import java.util.Scanner;
+
+public class Main{
+    Scanner sc = new Scanner(System.in);
+
+    boolean checkPassword() {
+        String correctPassword = "1s234";
+        int attempts = 0;
+
+        while (attempts < 3) {
+            System.out.print("Enter password: ");
+            String input = sc.nextLine();
+
+            if (input.equals(correctPassword)) {
+                System.out.println("✅ Password correct. Room unlocked!");
+                return true;
+            } else {
+                attempts++;
+                System.out.println("❌ Wrong password. Attempts left: " + (3 - attempts));
+            }
+        }
+        System.out.println("🚨 Alarm triggered! Message sent to owner.");
+        return false;
+    }
+
+    void motionDetector(boolean motion) {
+        if (motion) {
+            System.out.println("👀 Motion detected! Lights ON.");
+        } else {
+            System.out.println("No motion. Lights OFF.");
+        }
+    }
+
+    void temperatureControl(int temp) {
+        if (temp < 20) {
+            System.out.println("🌡️ Temperature low. AC ON.");
+        } else {
+            System.out.println("Temperature normal. AC OFF.");
+        }
+    }
+
+    public void main(String[] args) {
+        System.out.println("--- System Ready ---");
+        if (checkPassword()) {
+            motionDetector(false);
+            temperatureControl(18);
+        }
+    }
+}
